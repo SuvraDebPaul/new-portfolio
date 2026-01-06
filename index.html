@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2dd4bf", // Teal-400
+              "background-light": "#f1f5f9", // Slate-100
+              "background-dark": "#23252e", // Dark charcoal from image
+              "card-dark": "#181a1f",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            borderRadius: {
+              xl: "1rem",
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+              "4xl": "3rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4b5563;
+        border-radius: 4px;
+      }
+      .profile-card-shape {
+        border-top-left-radius: 3rem;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 6rem;
+        border-bottom-left-radius: 0;
+      }
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(to right, #2dd4bf, #0ea5e9);
+      }
+      .bg-topo {
+        background-color: #111827;
+        background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCr2eeW8-z6DsHxg_ROCa0AJigO5Vv93ElAk5XSc2V_D8HULBxym8ig1kWjd7KmJcxh0YBIFvcpHWWKitmmXoKTQ6Xv3afxWf9IZgLNdWeEaCiGUHoo6uUKnn8BJagLQgKJV7whZiEdx7SzaBJVsa4IA1alxozBelx5oZjvHoa56JJ18QKuymT72-pfMIiH3xNV316xscDwXG-oDYmAros5-pGSfhYaqR2W_n86bZoRlsWq8TEQoK3KQQvo6shb0L4W5u60zlxcadDN);
+        background-size: cover;
+        background-position: center;
+      }
+      .light-topo {
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      .code-shadow {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5),
+          0 2px 4px -1px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 font-sans min-h-screen transition-colors duration-300 relative overflow-x-hidden selection:bg-primary selection:text-black"
+  >
+    <div
+      class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0"
+    >
+      <div
+        class="absolute top-[-10%] right-[-5%] w-125 h-125 bg-primary/5 rounded-full blur-[100px]"
+      ></div>
+      <div
+        class="absolute bottom-[-10%] left-[-5%] w-100 h-100 bg-purple-500/5 rounded-full blur-[100px]"
+      ></div>
+    </div>
+    <nav
+      class="relative z-50 w-full px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 max-w-7xl mx-auto"
+    >
+      <div
+        class="flex items-center gap-2 font-mono text-xl font-bold tracking-tight"
+      >
+        <span class="text-primary">&lt;C/&gt;</span>
+        <span class="text-slate-800 dark:text-white">SinanTokmak</span>
+      </div>
+      <div
+        class="flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400"
+      >
+        <a class="text-primary hover:text-primary transition-colors" href="#"
+          >Home</a
+        >
+        <a class="hover:text-primary transition-colors" href="#">Blogs</a>
+        <div class="relative hidden sm:block">
+          <input
+            class="w-48 pl-4 pr-10 py-1.5 rounded-full bg-white dark:bg-slate-200 border-none focus:ring-2 focus:ring-primary text-slate-800 text-sm"
+            placeholder=""
+            type="text"
+          />
+          <button
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+          >
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-6 text-sm font-mono text-slate-600 dark:text-slate-400"
+      >
+        <a
+          class="flex items-center gap-2 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="fab fa-instagram text-lg"></i>
+          <span class="hidden lg:inline">Instagram</span>
+        </a>
+        <a
+          class="flex items-center gap-2 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="fab fa-discord text-lg"></i>
+          <span class="hidden lg:inline">Discord</span>
+        </a>
+        <a
+          class="flex items-center gap-2 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="fab fa-github text-lg"></i>
+          <span class="hidden lg:inline">Github</span>
+        </a>
+        <button
+          class="ml-4 p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          onclick="document.documentElement.classList.toggle('dark')"
+        >
+          <i class="fas fa-moon dark:hidden text-slate-800"></i>
+          <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+        </button>
+      </div>
+    </nav>
+    <div
+      class="relative z-10 flex flex-col lg:flex-row max-w-7xl mx-auto mt-8 lg:mt-16 px-4 gap-8"
+    >
+      <aside
+        class="hidden lg:flex flex-col items-center gap-8 py-8 px-3 bg-white dark:bg-[#2a2d36] rounded-full border border-slate-200 dark:border-slate-700 shadow-lg h-fit sticky top-24"
+      >
+        <a
+          class="p-2 text-primary dark:text-white hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">grid_view</i>
+        </a>
+        <a
+          class="p-2 text-slate-400 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">person</i>
+        </a>
+        <a
+          class="p-2 text-slate-400 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">code</i>
+        </a>
+        <a
+          class="p-2 text-slate-400 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">monitor</i>
+        </a>
+        <a
+          class="p-2 text-slate-400 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">edit_note</i>
+        </a>
+        <a
+          class="p-2 text-slate-400 hover:text-primary transition-colors"
+          href="#"
+        >
+          <i class="material-icons-outlined text-2xl">mail_outline</i>
+        </a>
+      </aside>
+      <main class="flex-1 w-full">
+        <div class="text-center mb-12 relative">
+          <h1
+            class="text-5xl md:text-7xl lg:text-9xl font-bold text-slate-300 dark:text-[#2d313a] tracking-tight select-none"
+          >
+            <span class="text-primary opacity-90">Dev</span>eloper
+          </h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 flex justify-center lg:justify-start">
+            <div
+              class="relative w-full max-w-85 bg-white dark:bg-[#1f2229] profile-card-shape p-1 shadow-2xl"
+            >
+              <div
+                class="absolute inset-0 profile-card-shape border-l-4 border-t-4 border-primary pointer-events-none"
+              ></div>
+              <div
+                class="absolute inset-0 profile-card-shape border-r-4 border-b-4 border-white dark:border-slate-500 pointer-events-none"
+              ></div>
+              <div
+                class="relative h-full w-full bg-white dark:bg-[#1f2229] profile-card-shape p-8 flex flex-col items-center text-center z-10"
+              >
+                <div
+                  class="w-32 h-32 rounded-full border-4 border-primary p-1 mb-4 relative"
+                >
+                  <img
+                    alt="Sinan Profile"
+                    class="w-full h-full rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG_hZpLv0EePiZWhga0Kai8Cf98LtnY5URQ4wcQHi8APd8Fm2aG4e47wLWhS_18_qaT8M2Xr5KFHbRI2vVxxRHtRW5-JNRBVe_R919ltkNfu_vCw7MfTOS_LSRTx8ezmm5o2E4S1uob-9RjBjs3Z7TFWf057HmwN5PGL2J9-kpO2d5rnjplGF2HzuSVCh-oGo1GUMoVCzsOM2SkhjWCpxxkXoPGMCwQfqdPANpalrUiwAIx-abmkwqaR81PUPVApNMb114X99ELQ9_"
+                  />
+                  <div
+                    class="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-white dark:border-[#1f2229] rounded-full"
+                  ></div>
+                </div>
+                <h2
+                  class="text-2xl font-bold text-slate-800 dark:text-white mb-1"
+                >
+                  Sinan
+                </h2>
+                <p
+                  class="text-sm text-slate-500 dark:text-slate-400 mb-6 font-mono"
+                >
+                  Full-stack developer
+                </p>
+                <div class="w-full text-left space-y-3 mb-8">
+                  <div
+                    class="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-mono"
+                  >
+                    <i class="far fa-envelope text-primary"></i>
+                    <span class="truncate">abdurrahman_sinan@hotmail.com</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-mono"
+                  >
+                    <i class="fas fa-map-marker-alt text-primary"></i>
+                    <span>Turkey</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-mono"
+                  >
+                    <i class="fas fa-briefcase text-primary"></i>
+                    <span>Full-time / Freelancer</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-mono"
+                  >
+                    <i class="fas fa-link text-primary"></i>
+                    <span class="truncate">www.sinantokmak.com</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                  <span
+                    class="px-3 py-1 bg-primary text-black text-[10px] font-bold rounded-full font-mono uppercase"
+                    >HTML</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-primary text-black text-[10px] font-bold rounded-full font-mono uppercase"
+                    >CSS</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-primary text-black text-[10px] font-bold rounded-full font-mono uppercase"
+                    >JS</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-primary text-black text-[10px] font-bold rounded-full font-mono uppercase"
+                    >React</span
+                  >
+                </div>
+                <a
+                  class="w-full py-3 bg-white text-slate-900 rounded-full font-semibold text-sm hover:bg-slate-100 transition-colors flex items-center justify-center gap-2 border border-slate-200 shadow-md"
+                  href="#"
+                >
+                  Download CV
+                  <i class="fas fa-download"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 pt-8">
+            <div class="font-mono text-primary text-sm mb-2 opacity-70">
+              &lt;h1&gt;
+            </div>
+            <h1
+              class="text-5xl md:text-6xl font-bold text-slate-800 dark:text-white leading-tight mb-2"
+            >
+              Hey<br />
+              I'm <span class="text-primary">Sinan</span>,<br />
+              Full-Stack Developer
+            </h1>
+            <div
+              class="font-mono text-primary text-sm mb-8 opacity-70 text-right w-full block"
+            >
+              &lt;/h1&gt;
+            </div>
+            <div class="font-mono text-primary text-sm mb-2 opacity-70">
+              &lt;p&gt;
+            </div>
+            <p
+              class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-2 max-w-md"
+            >
+              I help business grow by crafting amazing web experiences. If
+              you're looking for a developer that likes to get stuff done,
+            </p>
+            <div class="font-mono text-primary text-sm mb-8 opacity-70">
+              &lt;/p&gt;
+            </div>
+            <a
+              class="inline-flex items-center gap-3 text-2xl font-bold text-primary hover:text-primary/80 transition-colors group"
+              href="#"
+            >
+              Let's Talk
+              <div
+                class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all"
+              >
+                <i class="fas fa-envelope text-sm"></i>
+              </div>
+            </a>
+          </div>
+          <div class="lg:col-span-3 flex justify-center lg:justify-end">
+            <div
+              class="bg-slate-200 dark:bg-[#191c22] rounded-[3rem] p-8 w-full max-w-[240px] flex flex-col justify-between gap-10 shadow-inner"
+            >
+              <div class="flex items-center gap-4 group">
+                <span
+                  class="text-5xl font-bold text-primary font-mono group-hover:scale-110 transition-transform"
+                  >4</span
+                >
+                <span
+                  class="text-xs font-mono text-slate-600 dark:text-slate-300 uppercase tracking-wider leading-tight"
+                  >Programming<br />Language</span
+                >
+              </div>
+              <div class="flex items-center gap-4 group">
+                <span
+                  class="text-5xl font-bold text-primary font-mono group-hover:scale-110 transition-transform"
+                  >6</span
+                >
+                <span
+                  class="text-xs font-mono text-slate-600 dark:text-slate-300 uppercase tracking-wider leading-tight"
+                  >Development<br />Tools</span
+                >
+              </div>
+              <div class="flex items-center gap-4 group">
+                <span
+                  class="text-5xl font-bold text-primary font-mono group-hover:scale-110 transition-transform"
+                  >8</span
+                >
+                <span
+                  class="text-xs font-mono text-slate-600 dark:text-slate-300 uppercase tracking-wider leading-tight"
+                  >Years of<br />Experience</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div
+      class="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white dark:bg-[#2a2d36] px-6 py-3 rounded-full shadow-2xl border border-slate-200 dark:border-slate-700 flex gap-6"
+    >
+      <a class="text-primary" href="#"
+        ><i class="material-icons-outlined">grid_view</i></a
+      >
+      <a class="text-slate-400" href="#"
+        ><i class="material-icons-outlined">person</i></a
+      >
+      <a class="text-slate-400" href="#"
+        ><i class="material-icons-outlined">code</i></a
+      >
+      <a class="text-slate-400" href="#"
+        ><i class="material-icons-outlined">mail_outline</i></a
+      >
+    </div>
+  </body>
+</html>
